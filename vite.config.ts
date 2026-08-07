@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
-import acktoComponentTagger from "@dyad-sh/react-vite-component-tagger";
+import acktoComponentTagger from "./tools/ackto-tagger";
 import react from "@vitejs/plugin-react-swc";
 import { nitro } from "nitro/vite";
 import path from "path";
