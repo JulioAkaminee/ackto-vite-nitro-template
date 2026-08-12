@@ -2,91 +2,212 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * ============================================================================
+ * Ackto design system
+ *
+ * Brand palette (from the Ackto product tokens):
+ *   Sapphire Sky   #266DD3  primary accent — CTAs, links, selection, focus
+ *   Charcoal Blue  #344055  structure and body text
+ *   Lavender Grey  #888098  secondary text
+ *   Thistle        #CFB3CD  soft accent — never a second primary button colour
+ *   Thistle Light  #DFC2F2  softest wash, the tint in light paper
+ *
+ * Values are HSL triples because that is how shadcn/ui consumes colour
+ * (`hsl(var(--primary))`). Keep that format: generated code assumes the shadcn
+ * convention, and switching to literal colours would break any
+ * `hsl(var(--token))` written later.
+ *
+ * Light surfaces are thistle-tinted paper, not generic grey.
+ * ============================================================================
+ */
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* ---- Brand primitives ------------------------------------------- */
+    --ackto-sapphire: 215.4 69.5% 48.8%; /* #266DD3 */
+    --ackto-sapphire-hover: 215.7 73.2% 59%; /* #4A88E3 */
+    --ackto-sapphire-soft: 216 76.9% 94.9%; /* #E8F0FC */
+    --ackto-sapphire-ink: 216.3 70.4% 31.8%; /* #18458A */
+    --ackto-charcoal: 218.2 24.1% 26.9%; /* #344055 */
+    --ackto-charcoal-muted: 218 14.3% 41.2%; /* #5A6578 */
+    --ackto-lavender: 260 10.4% 54.9%; /* #888098 */
+    --ackto-thistle: 304.3 22.6% 75.7%; /* #CFB3CD */
+    --ackto-thistle-light: 276.2 64.9% 85.5%; /* #DFC2F2 */
+
+    --ackto-paper: 270 37.5% 96.9%; /* #F7F4FA */
+    --ackto-paper-surface: 275 35.3% 93.3%; /* #EFE8F4 */
+    --ackto-paper-hover: 275.3 32.1% 89.6%; /* #E6DCED */
+    --ackto-paper-line: 271.6 27.5% 86.5%; /* #DDD3E6 */
+
+    --ackto-ink: 221.5 26.5% 9.6%; /* #12161F */
+    --ackto-ink-elevated: 220 25.7% 13.7%; /* #1A202C */
+    --ackto-ink-surface: 221.2 26.7% 11.8%; /* #161B26 */
+    --ackto-ink-hover: 218.2 25% 17.3%; /* #212937 */
+    --ackto-ink-well: 220 27.3% 6.5%; /* #0C0F15 */
+    --ackto-ink-line: 240 11.8% 18.2%; /* thistle at 12% over #12161F */
+
+    --ackto-fg-dark: 277.5 30.8% 94.9%; /* #F3EEF6 */
+    --ackto-fg-dark-muted: 262.5 11.6% 72.9%; /* #B8B2C2 */
+
+    --ackto-rosewood: 339.4 45.5% 43.9%; /* #A33D60 — danger on light */
+    --ackto-tomato: 352.3 65.4% 64.9%; /* #E06B7A — danger on dark */
+
+    /*
+     * Control borders (inputs, fields) need 3:1 against the surface next to
+     * them — WCAG 2.1 SC 1.4.11. shadcn's decorative border lands around
+     * 1.3:1, so --input is deliberately darker than --border rather than
+     * sharing its value.
+     */
+    --ackto-control-line: 225 9.2% 57.3%; /* #888D9C — 3.04:1 on paper */
+    --ackto-control-line-dark: 280 8.5% 41.6%; /* #6D6173 — 3.11:1 on ink */
+
+    /* ---- Light theme (thistle-tinted paper) ------------------------- */
+    color-scheme: light;
+
+    --background: var(--ackto-paper);
+    --foreground: var(--ackto-charcoal);
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: var(--ackto-charcoal);
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: var(--ackto-charcoal);
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: var(--ackto-sapphire);
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: var(--ackto-paper-surface);
+    --secondary-foreground: var(--ackto-charcoal);
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: var(--ackto-paper-surface);
+    --muted-foreground: var(--ackto-charcoal-muted);
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: var(--ackto-paper-hover);
+    --accent-foreground: var(--ackto-charcoal);
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: var(--ackto-rosewood);
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: var(--ackto-paper-line);
+    --input: var(--ackto-control-line);
+    --ring: var(--ackto-sapphire);
 
-    --radius: 0.5rem;
+    /* 14px — the brand's --radius-lg step. shadcn derives md/sm from it. */
+    --radius: 0.875rem;
 
-    --sidebar-background: 0 0% 98%;
+    --sidebar-background: var(--ackto-paper-surface);
+    --sidebar-foreground: var(--ackto-charcoal);
+    --sidebar-primary: var(--ackto-sapphire);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: var(--ackto-paper-hover);
+    --sidebar-accent-foreground: var(--ackto-charcoal);
+    --sidebar-border: var(--ackto-paper-line);
+    --sidebar-ring: var(--ackto-sapphire);
 
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /*
+     * Categorical series drawn from the brand: sapphire leads, thistle and
+     * lavender fill, rosewood closes. They separate by lightness as well as
+     * hue, so the order still reads without colour vision.
+     */
+    --chart-1: var(--ackto-sapphire);
+    --chart-2: 305.3 19.3% 65.5%;
+    --chart-3: 215.8 79.2% 71.8%;
+    --chart-4: var(--ackto-lavender);
+    --chart-5: 340 49% 53.1%;
   }
 
+  /*
+   * Dark is Ackto's primary theme, so the system decides when nobody asked.
+   * An explicit `.dark` / `.light` class on <html> still wins; the media query
+   * only speaks when no class was written.
+   *
+   * The two blocks below repeat the same lines on purpose: the values live
+   * once, in the primitives above, and are only pointed at here.
+   */
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    color-scheme: dark;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --background: var(--ackto-ink);
+    --foreground: var(--ackto-fg-dark);
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --card: var(--ackto-ink-elevated);
+    --card-foreground: var(--ackto-fg-dark);
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --popover: var(--ackto-ink-elevated);
+    --popover-foreground: var(--ackto-fg-dark);
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --primary: var(--ackto-sapphire);
+    --primary-foreground: 0 0% 100%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --secondary: var(--ackto-ink-surface);
+    --secondary-foreground: var(--ackto-fg-dark);
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --muted: var(--ackto-ink-hover);
+    --muted-foreground: var(--ackto-fg-dark-muted);
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --accent: var(--ackto-ink-hover);
+    --accent-foreground: var(--ackto-fg-dark);
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    /* Ink on tomato is 5.65:1; white would be 3.20 and fail. */
+    --destructive: var(--ackto-tomato);
+    --destructive-foreground: var(--ackto-ink);
+
+    --border: var(--ackto-ink-line);
+    --input: var(--ackto-control-line-dark);
+    --ring: var(--ackto-sapphire-hover);
+
+    --sidebar-background: var(--ackto-ink-well);
+    --sidebar-foreground: var(--ackto-fg-dark);
+    --sidebar-primary: var(--ackto-sapphire);
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: var(--ackto-ink-hover);
+    --sidebar-accent-foreground: var(--ackto-fg-dark);
+    --sidebar-border: var(--ackto-ink-line);
+    --sidebar-ring: var(--ackto-sapphire-hover);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      color-scheme: dark;
+
+      --background: var(--ackto-ink);
+      --foreground: var(--ackto-fg-dark);
+
+      --card: var(--ackto-ink-elevated);
+      --card-foreground: var(--ackto-fg-dark);
+
+      --popover: var(--ackto-ink-elevated);
+      --popover-foreground: var(--ackto-fg-dark);
+
+      --primary: var(--ackto-sapphire);
+      --primary-foreground: 0 0% 100%;
+
+      --secondary: var(--ackto-ink-surface);
+      --secondary-foreground: var(--ackto-fg-dark);
+
+      --muted: var(--ackto-ink-hover);
+      --muted-foreground: var(--ackto-fg-dark-muted);
+
+      --accent: var(--ackto-ink-hover);
+      --accent-foreground: var(--ackto-fg-dark);
+
+      --destructive: var(--ackto-tomato);
+      --destructive-foreground: var(--ackto-ink);
+
+      --border: var(--ackto-ink-line);
+      --input: var(--ackto-control-line-dark);
+      --ring: var(--ackto-sapphire-hover);
+
+      --sidebar-background: var(--ackto-ink-well);
+      --sidebar-foreground: var(--ackto-fg-dark);
+      --sidebar-primary: var(--ackto-sapphire);
+      --sidebar-primary-foreground: 0 0% 100%;
+      --sidebar-accent: var(--ackto-ink-hover);
+      --sidebar-accent-foreground: var(--ackto-fg-dark);
+      --sidebar-border: var(--ackto-ink-line);
+      --sidebar-ring: var(--ackto-sapphire-hover);
+    }
   }
 }
 
@@ -96,6 +217,36 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+
+  /*
+   * Bare anchors. shadcn components ship their own focus-visible ring and it
+   * now reads --ring, so it already comes out in Sapphire; a global
+   * :focus-visible rule here would only double the ring on them. The real gap
+   * is the hand-written <a>. Sapphire clears 3:1 on paper (4.58) and on ink
+   * (5.10 at the hover step).
+   */
+  a:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+    border-radius: calc(var(--radius) - 6px);
+  }
+
+  ::selection {
+    background-color: hsl(var(--ackto-sapphire) / 0.24);
+  }
+}
+
+@layer utilities {
+  /* Wordmark and label tracking, carried over from the brand tokens. */
+  .tracking-wordmark {
+    letter-spacing: 0.2em;
+  }
+
+  .tracking-label {
+    letter-spacing: 0.06em;
   }
 }

@@ -1,5 +1,15 @@
 import type { Config } from "tailwindcss";
 
+/*
+ * Ackto theme. The semantic colours read the variables defined in globals.css,
+ * so changing a token there changes the whole app — do not write hex values in
+ * components.
+ *
+ * `brand.*` exists for the few places where the brand appears AS the brand (the
+ * mark, a badge), not as interface surface. For anything that is a surface,
+ * text or action, use the semantic tokens: bg-background, text-muted-foreground,
+ * bg-primary, and so on.
+ */
 export default {
   darkMode: ["class"],
   content: [
@@ -18,6 +28,29 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        // The system stack from the Ackto tokens: no webfont to download and
+        // no layout shift on first paint.
+        sans: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI Variable Text",
+          "Segoe UI",
+          "Inter",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif",
+        ],
+        mono: [
+          "ui-monospace",
+          "SF Mono",
+          "JetBrains Mono",
+          "Cascadia Mono",
+          "Menlo",
+          "Consolas",
+          "monospace",
+        ],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -62,33 +95,58 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        chart: {
+          1: "hsl(var(--chart-1))",
+          2: "hsl(var(--chart-2))",
+          3: "hsl(var(--chart-3))",
+          4: "hsl(var(--chart-4))",
+          5: "hsl(var(--chart-5))",
+        },
+        brand: {
+          sapphire: "hsl(var(--ackto-sapphire))",
+          "sapphire-hover": "hsl(var(--ackto-sapphire-hover))",
+          "sapphire-soft": "hsl(var(--ackto-sapphire-soft))",
+          charcoal: "hsl(var(--ackto-charcoal))",
+          lavender: "hsl(var(--ackto-lavender))",
+          thistle: "hsl(var(--ackto-thistle))",
+          "thistle-light": "hsl(var(--ackto-thistle-light))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 4px)",
+        sm: "calc(var(--radius) - 6px)",
+      },
+      transitionTimingFunction: {
+        // The exponential curves from the brand tokens.
+        ackto: "cubic-bezier(0.33, 1, 0.68, 1)",
+        "ackto-out": "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
+      transitionDuration: {
+        fast: "110ms",
+        DEFAULT: "180ms",
+        slow: "260ms",
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        // One coordinated entrance, delayed per element — the motion shape
+        // Ackto uses instead of many small effects.
+        "ackto-rise": {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "ackto-rise": "ackto-rise 260ms cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },

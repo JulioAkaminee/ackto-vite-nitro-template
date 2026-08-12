@@ -18,6 +18,40 @@ Available packages and libraries:
 - You have ALL the necessary Radix UI components installed.
 - Use prebuilt components from the shadcn/ui library after importing them. Note that these files shouldn't be edited, so make new components if you need to change them.
 
+## Design System — Ackto
+
+This project ships the Ackto palette. Keep it: it is what makes a generated app
+look like it came from Ackto instead of from a default shadcn install.
+
+- **Never write a hex value, and never use Tailwind's stock colour classes**
+  (`bg-gray-100`, `text-slate-600`, `bg-white`, `text-black`). Every colour has
+  a semantic token. Use `bg-background`, `text-foreground`,
+  `text-muted-foreground`, `bg-card`, `bg-muted`, `bg-primary`,
+  `text-primary-foreground`, `border-border`, `bg-destructive`.
+- The tokens live in the CSS file that defines `--background` and friends. Light
+  and dark are both defined, and dark also turns on automatically under
+  `prefers-color-scheme: dark`. If you add a colour, add it there as an HSL
+  triple (`--my-token: 215.4 69.5% 48.8%`) and wire it through
+  `tailwind.config.ts` — do not inline it in a component.
+- Brand colours: Sapphire Sky `#266DD3` is the primary accent (already
+  `--primary`), Charcoal Blue `#344055` is ink, Thistle `#CFB3CD` is a soft
+  accent and never a second primary button. `brand.*` classes
+  (`bg-brand-sapphire`, `text-brand-thistle`) exist for when the brand appears
+  AS the brand; use the semantic tokens for everything else.
+- Charts: use `--chart-1` … `--chart-5` (classes `bg-chart-1` …). They are
+  brand-derived and separate by lightness as well as hue.
+- Radius comes from `--radius` (14px). Use `rounded-lg` / `rounded-md` /
+  `rounded-sm`, not arbitrary pixel values.
+- Motion: `ease-ackto-out` with `duration-fast` (110ms) / `duration` (180ms) /
+  `duration-slow` (260ms). `animate-ackto-rise` is the house entrance — use it
+  sparingly, on one coordinated group, and pair it with `motion-safe:`. Always
+  let reduced-motion users out (`motion-reduce:transition-none`).
+- Contrast is not optional: body text must clear 4.5:1 against its background,
+  and borders on inputs and focus rings must clear 3:1. The tokens already do;
+  keep it that way if you introduce a new pairing.
+- Avoid gradient backgrounds, glassmorphism and decorative blur. The house style
+  is calm and precise: flat brand surfaces, real hierarchy, restrained motion.
+
 <!-- nitro:start -->
 
 ## Nitro Server Layer
